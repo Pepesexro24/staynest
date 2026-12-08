@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | StayNest</title>
+  <link rel="stylesheet" href="staynext.css">
+</head>
+<body>
+
+  <main class="auth-page">
+    <form class="auth-card" id="authForm">
+      <a href="index.html" class="logo">STAYNEST<span>.</span></a>
+
+      <h1 id="formTitle">Welcome back</h1>
+      <p id="formText">Log in to manage your stays and bookings.</p>
+
+      <label for="name" id="nameLabel">Full name</label>
+      <input type="text" id="name" placeholder="Your full name">
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="you@example.com" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password" required>
+
+      <button type="submit" id="submitButton">Log in</button>
+
+      <p id="message" aria-live="polite"></p>
+
+      <p class="auth-switch">
+        <span id="switchText">New to StayNest?</span>
+        <button type="button" id="switchMode">Create an account</button>
+      </p>
+
+      <a href="stanest.html">← Back to home</a>
+    </form>
+  </main>
+<link rel="stylesheet" href="login.css">
+  <script src="login.js"></script>
+</body>
+</html>

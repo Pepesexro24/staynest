@@ -1,0 +1,313 @@
+.usa-properties {
+  padding: 90px 8%;
+  background: #f8f8f6;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #1d5d4f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #202520;
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.section-heading p:not(.eyebrow) {
+  color: #667066;
+}
+
+.view-all {
+  color: #1d5d4f;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.usa-property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.usa-property-card {
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.usa-property-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.15);
+}
+
+.usa-property-card img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.usa-property-content {
+  padding: 22px;
+}
+
+.property-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #1d5d4f;
+  background: #e2f1eb;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.location {
+  margin: 0 0 8px;
+  color: #1d5d4f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.usa-property-content h3 {
+  margin: 0 0 10px;
+  color: #202520;
+  font-size: 22px;
+}
+
+.details {
+  margin: 0 0 18px;
+  color: #6d746d;
+  font-size: 14px;
+}
+
+.price {
+  margin: 0 0 18px;
+  color: #202520;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.price span {
+  color: #6d746d;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.view-property-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  background: #1d5d4f;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.view-property-btn:hover {
+  background: #144438;
+}
+
+@media (max-width: 900px) {
+  .usa-property-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .usa-properties {
+    padding: 65px 20px;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .usa-property-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.usa-properties {
+  padding: 90px 8%;
+  background: #f5f7f5;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #17221d;
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.section-heading p:not(.eyebrow) {
+  margin: 10px 0 0;
+  color: #687168;
+}
+
+.view-all {
+  color: #1d5d4f;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.view-all:hover {
+  text-decoration: underline;
+}
+
+.usa-property-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.usa-property-card {
+  overflow: hidden;
+  border: 1px solid #e5e9e5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 18px rgba(20, 40, 27, 0.07);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.usa-property-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 36px rgba(20, 40, 27, 0.16);
+}
+
+.usa-property-card img {
+  display: block;
+  width: 100%;
+  height: 245px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.usa-property-card:hover img {
+  transform: scale(1.06);
+}
+
+.usa-property-content {
+  padding: 22px;
+}
+
+.property-tag {
+  display: inline-block;
+  margin-bottom: 15px;
+  padding: 6px 11px;
+  border-radius: 30px;
+  color: #176047;
+  background: #e4f3ec;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.location {
+  margin: 0 0 7px;
+  color: #1d5d4f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.usa-property-content h3 {
+  margin: 0 0 10px;
+  color: #17221d;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.details {
+  margin: 0 0 18px;
+  color: #6a746d;
+  font-size: 14px;
+}
+
+.price {
+  margin: 0 0 20px;
+  color: #17221d;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.price span {
+  color: #778078;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.view-property-btn {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #1d5d4f;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.view-property-btn:hover {
+  background: #123f32;
+  transform: translateY(-1px);
+}
+
+.view-property-btn:focus {
+  outline: 3px solid #9ed7bc;
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .usa-property-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .usa-properties {
+    padding: 65px 20px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .usa-property-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .usa-property-card img {
+    height: 230px;
+  }
+}
