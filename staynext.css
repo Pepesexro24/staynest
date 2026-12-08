@@ -301,12 +301,7 @@ footer p {
 
   .navbar {
     padding: 20px 5%;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
+  |
   .nav-actions {
     gap: 12px;
   }
