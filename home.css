@@ -1,0 +1,153 @@
+/* USA MAP EXPLORER */
+
+.usa-explorer {
+  padding: 80px 6%;
+  background: #f7f8fa;
+}
+
+.explorer-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.explorer-heading span {
+  color: #b18a48;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.explorer-heading h2 {
+  font-size: 36px;
+  color: #172b24;
+  margin: 12px 0;
+}
+
+.explorer-heading p {
+  color: #777;
+}
+
+.usa-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+.map-container,
+.map-listings {
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  border: 1px solid #e8e8e8;
+}
+
+.map-container h3,
+.map-listings h3 {
+  color: #172b24;
+  margin-bottom: 22px;
+}
+
+.usa-map {
+  background: #f3f6f4;
+  padding: 20px 10px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(35px, 1fr));
+  gap: 7px;
+  min-width: 340px;
+}
+
+.state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 38px;
+  background: #e3ece6;
+  color: #173c2b;
+  border: 1px solid #d2dfd6;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.state:hover {
+  background: #173c2b;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.map-note {
+  color: #888;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.listing-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.listing-heading p {
+  color: #888;
+  font-size: 13px;
+}
+
+.listing-count {
+  background: #edf4ef;
+  color: #173c2b;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.empty-listing {
+  background: #f7f8fa;
+  border: 1px dashed #d7ded9;
+  border-radius: 12px;
+  padding: 55px 20px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.empty-listing h3 {
+  margin-bottom: 12px;
+}
+
+.empty-listing p {
+  color: #777;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 900px) {
+  .usa-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .usa-explorer {
+    padding: 55px 5%;
+  }
+
+  .explorer-heading h2 {
+    font-size: 27px;
+  }
+
+  .map-container,
+  .map-listings {
+    padding: 18px;
+  }
+}
