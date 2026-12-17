@@ -1,0 +1,340 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore rental properties across the United States with StayNest.">
+  <title>Explore Properties | StayNest</title>
+
+    <link rel="stylesheet" href="popularlocation.css">
+    
+
+  <link rel="stylesheet" href="popularlocation.css">
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+  </script>
+
+
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="explore.html" aria-label="StayNest home">
+      <span class="brand-mark">S</span>
+      <span>StayNest</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="explore.html">Explore</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#list-property">List your property</a>
+      <a href="index.html">Home</a>
+    </nav>
+
+    <a class="header-cta" href="#list-property">
+      Become a host <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FIND YOUR PLACE</p>
+        <h1>Find a stay that <span>feels like yours.</span></h1>
+        <p class="hero-subtitle">
+          Explore homes and rentals across the United States,
+          from city escapes to peaceful getaways.
+        </p>
+      </div>
+
+      <div class="hero-note">
+        <span class="note-dot"></span>
+        Explore stays across all 50 states
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Property search">
+      <div class="search-grid">
+        <label class="filter-field">
+          <span>Rental duration</span>
+          <select id="rentalDuration">
+            <option value="any">Any duration</option>
+            <option value="short">Short stay</option>
+            <option value="monthly">Monthly</option>
+            <option value="long">Long-term</option>
+          </select>
+        </label>
+
+        <label class="filter-field">
+          <span>State</span>
+          <select id="stateFilter">
+            <option value="all">All 50 states</option>
+          </select>
+        </label>
+
+        <label class="filter-field">
+          <span>City</span>
+          <input id="cityFilter" type="text"
+            placeholder="Any city" autocomplete="address-level2">
+        </label>
+
+        <label class="filter-field">
+          <span>Guests</span>
+          <select id="guestFilter">
+            <option value="1">1+ guest</option>
+            <option value="2">2+ guests</option>
+            <option value="3">3+ guests</option>
+            <option value="4">4+ guests</option>
+            <option value="6">6+ guests</option>
+            <option value="8">8+ guests</option>
+          </select>
+        </label>
+
+        <button id="searchBtn" class="search-button" type="button">
+          <span aria-hidden="true">⌕</span> Search stays
+        </button>
+      </div>
+
+      <details class="advanced-filters">
+        <summary>
+          Advanced filters <span aria-hidden="true">＋</span>
+        </summary>
+
+        <div class="advanced-grid">
+          <label class="filter-field">
+            <span>Minimum price / night ($)</span>
+            <input id="minPrice" type="number" min="0"
+              placeholder="No minimum">
+          </label>
+
+          <label class="filter-field">
+            <span>Maximum price / night ($)</span>
+            <input id="maxPrice" type="number" min="0"
+              placeholder="No maximum">
+          </label>
+
+          <label class="filter-field">
+            <span>Bedrooms</span>
+            <select id="bedroomFilter">
+              <option value="0">Any</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5+</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Bathrooms</span>
+            <select id="bathroomFilter">
+              <option value="0">Any</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>Property type</span>
+            <select id="propertyTypeFilter">
+              <option value="all">Any type</option>
+              <option value="House">House</option>
+              <option value="Apartment">Apartment</option>
+              <option value="Cabin">Cabin</option>
+              <option value="Condo">Condo</option>
+              <option value="Villa">Villa</option>
+              <option value="Townhouse">Townhouse</option>
+            </select>
+          </label>
+
+          <button id="clearFilters" class="clear-button" type="button">
+            Clear all filters
+          </button>
+        </div>
+      </details>
+
+      <p id="searchStatus" class="search-status" aria-live="polite">
+        Loading stays…
+      </p>
+    </section>
+
+    <section class="explore-layout" aria-label="Map and property results">
+      <div class="map-column">
+        <div class="section-heading map-heading">
+          <div>
+            <p class="eyebrow">EXPLORE BY LOCATION</p>
+            <h2>Find it on the map</h2>
+          </div>
+          <span class="map-hint">Select a state or price marker</span>
+        </div>
+
+        <div id="usaMap" role="application"
+          aria-label="Interactive map of the United States"></div>
+
+        <div class="map-legend">
+          <span><i class="legend-state"></i> Select a state to filter</span>
+          <span><i class="legend-pin"></i> Price marker = property</span>
+        </div>
+      </div>
+
+      <div class="results-column">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="eyebrow">CURATED FOR YOU</p>
+            <h2>Available stays</h2>
+          </div>
+          <span id="resultCount" class="result-count">0 stays</span>
+        </div>
+
+        <div id="propertyListings" class="property-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <span class="empty-icon">⌕</span>
+          <h3>No stays match these filters</h3>
+          <p>Try another state, city, or price range.</p>
+          <button id="emptyClear" class="clear-button" type="button">
+            Clear filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="host-banner">
+      <div>
+        <p class="eyebrow">A BETTER WAY TO STAY</p>
+        <h2>Your next place is closer than you think.</h2>
+        <p>
+          Browse by location, compare the details, and contact
+          the host when you find a stay that suits you.
+        </p>
+      </div>
+
+      <a class="button-light" href="#propertyListings">
+        Explore properties <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section id="list-property" class="host-section">
+      <div class="host-intro">
+        <p class="eyebrow">FOR PROPERTY OWNERS</p>
+        <h2>Have a place worth sharing?</h2>
+        <p>
+          Use this demo form to preview how a host listing could
+          be added. Listings entered here are saved only in this
+          browser until a backend is connected.
+        </p>
+      </div>
+
+      <form id="landlordForm" class="host-form">
+        <div class="form-title">
+          <span class="form-icon">⌂</span>
+          <div>
+            <h3>Add a sample property</h3>
+            <p>Demo mode · local browser storage</p>
+          </div>
+        </div>
+
+        <div class="host-form-grid">
+          <label class="filter-field">
+            <span>Property name</span>
+            <input id="hostName" required maxlength="80"
+              placeholder="e.g. Sunny Downtown Loft">
+          </label>
+
+          <label class="filter-field">
+            <span>Property type</span>
+            <select id="hostType" required>
+              <option>House</option>
+              <option>Apartment</option>
+              <option>Cabin</option>
+              <option>Condo</option>
+              <option>Villa</option>
+              <option>Townhouse</option>
+            </select>
+          </label>
+
+          <label class="filter-field">
+            <span>State</span>
+            <select id="hostState" required></select>
+          </label>
+
+          <label class="filter-field">
+            <span>City</span>
+            <input id="hostCity" required maxlength="60"
+              placeholder="e.g. Austin">
+          </label>
+
+          <label class="filter-field">
+            <span>Nightly price ($)</span>
+            <input id="hostPrice" required type="number"
+              min="1" max="100000" placeholder="180">
+          </label>
+
+          <label class="filter-field">
+            <span>Guests</span>
+            <input id="hostGuests" required type="number"
+              min="1" max="30" value="4">
+          </label>
+
+          <label class="filter-field">
+            <span>Bedrooms</span>
+            <input id="hostBedrooms" required type="number"
+              min="0" max="30" value="2">
+          </label>
+
+          <label class="filter-field">
+            <span>Bathrooms</span>
+            <input id="hostBathrooms" required type="number"
+              min="1" max="30" value="1">
+          </label>
+
+          <label class="filter-field">
+            <span>Latitude</span>
+            <input id="hostLat" required type="number"
+              min="18" max="72" step="any" placeholder="30.2672">
+          </label>
+
+          <label class="filter-field">
+            <span>Longitude</span>
+            <input id="hostLng" required type="number"
+              min="-180" max="-60" step="any" placeholder="-97.7431">
+          </label>
+        </div>
+
+        <p class="form-help">
+          Enter coordinates for the property's location so its map marker
+          appears in the right place.
+        </p>
+
+        <button class="search-button host-submit" type="submit">
+          Add demo listing <span aria-hidden="true">→</span>
+        </button>
+
+        <p id="hostStatus" class="search-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html">
+      <span class="brand-mark">S</span>
+      <span>StayNest</span>
+    </a>
+
+    <p>Find a place to feel at home.</p>
+
+    <span>© <span id="year"></span> StayNest · Demo experience</span>
+  </footer>
+    <script src="popularlocation.js" defer></script>
+    <footer>
+    <a href="index.html" class="logo">STAYNEST<span>.</span></a>
+    <p>Your home, anywhere.</p>
+    <p>© 2026 StayNest. All rights reserved.</p>
+  </footer>
+</body>
+</html>

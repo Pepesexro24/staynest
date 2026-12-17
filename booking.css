@@ -1,0 +1,68 @@
+.staynest-booking {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+.staynest-booking h2 {
+  color: #172b24;
+  margin-bottom: 8px;
+}
+
+.staynest-booking label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.staynest-booking input,
+.staynest-booking select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+
+#bookingPrice {
+  margin: 22px 0;
+  font-size: 19px;
+  font-weight: bold;
+  color: #172b24;
+}
+
+.staynest-booking button {
+  width: 100%;
+  padding: 15px;
+  background: #172b24;
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.staynest-booking button:hover {
+  background: #294b3d;
+}
+
+#bookingMessage {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .staynest-booking {
+    margin: 20px 12px;
+    padding: 20px;
+  }
+}
