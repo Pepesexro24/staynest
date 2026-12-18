@@ -514,6 +514,16 @@
 
   <!-- Existing property functionality -->
   <script src="index.js" defer></script>
+  <script>
+  fetch("/api/visitor", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      page: window.location.pathname
+    })
+  });
 
 </body>
 </html>
