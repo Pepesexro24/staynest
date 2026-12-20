@@ -1,621 +1,588 @@
 /* =========================================
-   STAYNEST — EXPLORE USA
-   Search, filters, property cards and states
+   STAYNEST - COMPLETE EXPLORE PAGE JAVASCRIPT
 ========================================= */
 
-"use strict";
+document.addEventListener("DOMContentLoaded", function () {
+  /* =====================================
+       1. AUTOMATIC COPYRIGHT YEAR
+    ===================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-  const $ = (selector) => document.querySelector(selector);
+  const currentYear = document.getElementById("currentYear");
 
-  const elements = {
-    searchForm: $("#propertySearchForm"),
-    searchBtn: $("#searchBtn"),
-    searchStatus: $("#searchStatus"),
-
-    rentalType: $("#rentalType"),
-    stateFilter: $("#stateFilter"),
-    cityFilter: $("#cityFilter"),
-    guests: $("#guests"),
-
-    minPrice: $("#min-price"),
-    maxPrice: $("#max-price"),
-    bedrooms: $("#bedrooms"),
-    bathrooms: $("#bathrooms"),
-    propertyType: $("#property-type"),
-
-    applyFilters: $("#applyFilters"),
-    clearFilters: $("#clearFilters"),
-    allStatesButton: $("#allStatesButton"),
-
-    map: $("#usaMap"),
-    selectedState: $("#selectedState"),
-    propertyListings: $("#propertyListings"),
-    listingCount: $("#listingCount"),
-    propertyCount: $("#propertyCount"),
-  };
-
-  /*
-   * DEMONSTRATION DATA
-   * Replace these examples with verified listings from
-   * your database or property-management backend.
-   *
-   * Prices and availability below are illustrative only.
-   */
-
-  const properties = [
-    {
-      id: "SN001",
-      title: "Modern Downtown Apartment",
-      city: "New York",
-      state: "new-york",
-      stateName: "New York",
-      type: "Apartment",
-      rentalType: "shortlet",
-      price: 185,
-      priceUnit: "night",
-      bedrooms: 2,
-      bathrooms: 2,
-      guests: 4,
-      image:
-        "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
-      description: "Contemporary apartment in the city.",
-    },
-    {
-      id: "SN002",
-      title: "Coastal Miami Getaway",
-      city: "Miami",
-      state: "florida",
-      stateName: "Florida",
-      type: "Condo",
-      rentalType: "shortlet",
-      price: 220,
-      priceUnit: "night",
-      bedrooms: 2,
-      bathrooms: 2,
-      guests: 5,
-      image:
-        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80",
-      description: "Stylish coastal-inspired accommodation.",
-    },
-    {
-      id: "SN003",
-      title: "California Hillside House",
-      city: "Los Angeles",
-      state: "california",
-      stateName: "California",
-      type: "House",
-      rentalType: "longterm",
-      price: 3200,
-      priceUnit: "month",
-      bedrooms: 3,
-      bathrooms: 2,
-      guests: 5,
-      image:
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80",
-      description: "Spacious home with a modern interior.",
-    },
-    {
-      id: "SN004",
-      title: "Austin Urban Studio",
-      city: "Austin",
-      state: "texas",
-      stateName: "Texas",
-      type: "Studio",
-      rentalType: "longterm",
-      price: 1250,
-      priceUnit: "month",
-      bedrooms: 1,
-      bathrooms: 1,
-      guests: 2,
-      image:
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
-      description: "A compact studio for comfortable city living.",
-    },
-    {
-      id: "SN005",
-      title: "Seattle Garden Townhouse",
-      city: "Seattle",
-      state: "washington",
-      stateName: "Washington",
-      type: "Townhouse",
-      rentalType: "longterm",
-      price: 2450,
-      priceUnit: "month",
-      bedrooms: 3,
-      bathrooms: 2,
-      guests: 5,
-      image:
-        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=80",
-      description: "A welcoming townhouse with generous space.",
-    },
-    {
-      id: "SN006",
-      title: "Colorado Mountain Retreat",
-      city: "Denver",
-      state: "colorado",
-      stateName: "Colorado",
-      type: "House",
-      rentalType: "shortlet",
-      price: 195,
-      priceUnit: "night",
-      bedrooms: 3,
-      bathrooms: 2,
-      guests: 5,
-      image:
-        "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=900&q=80",
-      description: "A comfortable home for a mountain getaway.",
-    },
-    {
-      id: "SN007",
-      title: "Chicago City Apartment",
-      city: "Chicago",
-      state: "illinois",
-      stateName: "Illinois",
-      type: "Apartment",
-      rentalType: "longterm",
-      price: 1850,
-      priceUnit: "month",
-      bedrooms: 2,
-      bathrooms: 1,
-      guests: 4,
-      image:
-        "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=900&q=80",
-      description: "An inviting apartment with contemporary finishes.",
-    },
-    {
-      id: "SN008",
-      title: "Georgia Family Villa",
-      city: "Atlanta",
-      state: "georgia",
-      stateName: "Georgia",
-      type: "Villa",
-      rentalType: "longterm",
-      price: 2900,
-      priceUnit: "month",
-      bedrooms: 4,
-      bathrooms: 3,
-      guests: 5,
-      image:
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
-      description: "A spacious property for family living.",
-    },
-  ];
-
-  // Only states with demonstration properties are enabled.
-  const stateNames = [
-    ["california", "California"],
-    ["colorado", "Colorado"],
-    ["florida", "Florida"],
-    ["georgia", "Georgia"],
-    ["illinois", "Illinois"],
-    ["new-york", "New York"],
-    ["texas", "Texas"],
-    ["washington", "Washington"],
-  ];
-
-  // Current search results and active state.
-  let filteredProperties = [...properties];
-
-  /*
-   * Helpers
-   */
-
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, (character) => {
-      const replacements = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      };
-
-      return replacements[character];
-    });
+  if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
   }
 
-  function money(value) {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      maximumFractionDigits: 0,
-    }).format(value);
-  }
+  /* =====================================
+       2. MOBILE NAVIGATION MENU
+    ===================================== */
 
-  function rentalLabel(type) {
-    return type === "shortlet" ? "Shortlet" : "Long-term";
-  }
+  const menuToggle = document.getElementById("menuToggle");
+  const primaryNav = document.getElementById("primaryNav");
 
-  function plural(value, singular) {
-    return `${value} ${singular}${value === 1 ? "" : "s"}`;
-  }
+  if (menuToggle && primaryNav) {
+    menuToggle.addEventListener("click", function () {
+      const isOpen = primaryNav.classList.toggle("is-open");
 
-  function getNumber(input) {
-    if (!input || input.value.trim() === "") {
-      return null;
-    }
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
 
-    const value = Number(input.value);
-
-    return Number.isFinite(value) && value >= 0 ? value : null;
-  }
-
-  function getFilters() {
-    return {
-      rentalType: elements.rentalType?.value || "all",
-      state: elements.stateFilter?.value || "all",
-      city: elements.cityFilter?.value.trim().toLowerCase() || "",
-      guests: Number(elements.guests?.value || 1),
-
-      minPrice: getNumber(elements.minPrice),
-      maxPrice: getNumber(elements.maxPrice),
-      bedrooms: elements.bedrooms?.value || "",
-      bathrooms: elements.bathrooms?.value || "",
-      propertyType: elements.propertyType?.value || "",
-    };
-  }
-
-  /*
-   * Property filtering
-   */
-
-  function filterProperties() {
-    const filters = getFilters();
-
-    if (
-      filters.minPrice !== null &&
-      filters.maxPrice !== null &&
-      filters.minPrice > filters.maxPrice
-    ) {
-      if (elements.searchStatus) {
-        elements.searchStatus.textContent =
-          "Minimum price cannot exceed maximum price.";
-      }
-
-      return false;
-    }
-
-    filteredProperties = properties.filter((property) => {
-      // Rental duration
-      if (
-        filters.rentalType !== "all" &&
-        property.rentalType !== filters.rentalType
-      ) {
-        return false;
-      }
-
-      // State
-      if (filters.state !== "all" && property.state !== filters.state) {
-        return false;
-      }
-
-      // City: partial matches are allowed.
-      if (filters.city && !property.city.toLowerCase().includes(filters.city)) {
-        return false;
-      }
-
-      // Guest capacity
-      if (property.guests < filters.guests) {
-        return false;
-      }
-
-      // Prices are compared in the property's displayed unit.
-      if (filters.minPrice !== null && property.price < filters.minPrice) {
-        return false;
-      }
-
-      if (filters.maxPrice !== null && property.price > filters.maxPrice) {
-        return false;
-      }
-
-      // Bedrooms and bathrooms use the 5+ / 4+ options.
-      if (filters.bedrooms && property.bedrooms < Number(filters.bedrooms)) {
-        return false;
-      }
-
-      if (filters.bathrooms && property.bathrooms < Number(filters.bathrooms)) {
-        return false;
-      }
-
-      // Property type
-      if (filters.propertyType && property.type !== filters.propertyType) {
-        return false;
-      }
-
-      return true;
+      menuToggle.textContent = isOpen ? "Close Menu" : "Menu";
     });
 
-    renderProperties();
-    renderStateExplorer();
-    updateStatus();
+    primaryNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        primaryNav.classList.remove("is-open");
 
-    return true;
-  }
+        menuToggle.setAttribute("aria-expanded", "false");
 
-  /*
-   * Property cards
-   */
-
-  function renderProperties() {
-    if (!elements.propertyListings) {
-      return;
-    }
-
-    if (filteredProperties.length === 0) {
-      elements.propertyListings.innerHTML = `
-        <div class="empty-message">
-          <h3>No matching properties found</h3>
-          <p>
-            Try another city, state, price range or property type.
-          </p>
-        </div>
-      `;
-    } else {
-      elements.propertyListings.innerHTML = filteredProperties
-        .map((property) => {
-          const title = escapeHTML(property.title);
-          const city = escapeHTML(property.city);
-          const stateName = escapeHTML(property.stateName);
-          const type = escapeHTML(property.type);
-          const duration = escapeHTML(rentalLabel(property.rentalType));
-
-          const price = money(property.price);
-          const priceUnit = escapeHTML(property.priceUnit);
-          const image = escapeHTML(property.image);
-
-          const bookingURL = `booking.html?property=${encodeURIComponent(property.id)}`;
-
-          return `
-            <article class="property-card">
-              <div class="property-image-wrap">
-                <img
-                  class="property-image"
-                  src="${image}"
-                  alt="${title}"
-                  loading="lazy"
-                  onerror="this.style.display='none'"
-                >
-
-                <span class="property-badge">${duration}</span>
-              </div>
-
-              <div class="property-details">
-                <span class="property-type">${type}</span>
-
-                <h4>${title}</h4>
-
-                <p class="property-location">
-                  ${city}, ${stateName}
-                </p>
-
-                <div class="property-meta">
-                  <span>${property.bedrooms} bed</span>
-                  <span>${property.bathrooms} bath</span>
-                  <span>Up to ${property.guests} guests</span>
-                </div>
-
-                <p class="property-price">
-                  ${price}
-                  <small>/ ${priceUnit}</small>
-                </p>
-
-                <a
-                  class="property-card-link"
-                  href="${bookingURL}"
-                  aria-label="View booking options for ${title}"
-                >
-                  View Property &rarr;
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    const count = filteredProperties.length;
-
-    if (elements.listingCount) {
-      elements.listingCount.textContent = `${count} ${count === 1 ? "property" : "properties"}`;
-    }
-
-    if (elements.propertyCount) {
-      elements.propertyCount.textContent = `${count} ${count === 1 ? "property" : "properties"} found`;
-    }
-  }
-
-  /*
-   * Interactive state explorer
-   *
-   * This is a clickable state selector, not a geographic map.
-   * A real USA outline map requires map geometry or a map library.
-   */
-
-  function renderStateExplorer() {
-    if (!elements.map) {
-      return;
-    }
-
-    const selectedState = elements.stateFilter?.value || "all";
-
-    elements.map.innerHTML = `
-      <div class="state-grid" aria-label="Choose a state">
-        ${stateNames
-          .map(([value, label]) => {
-            const active = selectedState === value;
-            const hasResults = filteredProperties.some(
-              (property) => property.state === value,
-            );
-
-            return `
-            <button
-              type="button"
-              class="state-button ${active ? "is-selected" : ""}"
-              data-state="${value}"
-              aria-pressed="${active}"
-              ${hasResults ? "" : "disabled"}
-            >
-              ${label}
-            </button>
-          `;
-          })
-          .join("")}
-      </div>
-    `;
-
-    if (elements.selectedState) {
-      if (selectedState === "all") {
-        elements.selectedState.textContent = `Showing ${filteredProperties.length} matching properties nationwide`;
-      } else {
-        const selectedLabel =
-          stateNames.find(([value]) => value === selectedState)?.[1] ||
-          selectedState;
-
-        elements.selectedState.textContent = `Selected state: ${selectedLabel}`;
-      }
-    }
-  }
-
-  /*
-   * Search status
-   */
-
-  function updateStatus() {
-    if (!elements.searchStatus) {
-      return;
-    }
-
-    const count = filteredProperties.length;
-
-    elements.searchStatus.textContent = count
-      ? `Found ${count} matching ${count === 1 ? "property" : "properties"}.`
-      : "No matching properties. Try adjusting your filters.";
-  }
-
-  /*
-   * Reset all search and advanced filters
-   */
-
-  function clearAllFilters() {
-    if (elements.searchForm) {
-      elements.searchForm.reset();
-    }
-
-    if (elements.rentalType) {
-      elements.rentalType.value = "all";
-    }
-
-    if (elements.stateFilter) {
-      elements.stateFilter.value = "all";
-    }
-
-    if (elements.cityFilter) {
-      elements.cityFilter.value = "";
-    }
-
-    if (elements.guests) {
-      elements.guests.value = "2";
-    }
-
-    if (elements.minPrice) {
-      elements.minPrice.value = "";
-    }
-
-    if (elements.maxPrice) {
-      elements.maxPrice.value = "";
-    }
-
-    if (elements.bedrooms) {
-      elements.bedrooms.value = "";
-    }
-
-    if (elements.bathrooms) {
-      elements.bathrooms.value = "";
-    }
-
-    if (elements.propertyType) {
-      elements.propertyType.value = "";
-    }
-
-    if (elements.searchStatus) {
-      elements.searchStatus.textContent = "";
-    }
-
-    filteredProperties = [...properties];
-    renderProperties();
-    renderStateExplorer();
-    updateStatus();
-  }
-
-  /*
-   * Event listeners
-   */
-
-  // Main search
-  if (elements.searchForm) {
-    elements.searchForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (filterProperties()) {
-        $("#explorer")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    });
-  }
-
-  // Advanced filters
-  if (elements.applyFilters) {
-    elements.applyFilters.addEventListener("click", () => {
-      if (filterProperties()) {
-        $("#listings")?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    });
-  }
-
-  // Clear all filters
-  if (elements.clearFilters) {
-    elements.clearFilters.addEventListener("click", clearAllFilters);
-  }
-
-  // Return to all states
-  if (elements.allStatesButton) {
-    elements.allStatesButton.addEventListener("click", () => {
-      if (elements.stateFilter) {
-        elements.stateFilter.value = "all";
-      }
-
-      filterProperties();
-    });
-  }
-
-  // Click a state in the state explorer.
-  if (elements.map) {
-    elements.map.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-state]");
-
-      if (!button || button.disabled) {
-        return;
-      }
-
-      if (elements.stateFilter) {
-        elements.stateFilter.value = button.dataset.state;
-      }
-
-      filterProperties();
-
-      $("#listings")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
+        menuToggle.textContent = "Menu";
       });
     });
   }
 
-  // Initialize page
-  filterProperties();
+  /* =====================================
+       3. FOUR-IMAGE BACKGROUND SLIDESHOW
+       CHANGES EVERY 5 SECONDS
+    ===================================== */
+
+  const heroSlides = document.querySelectorAll(".hero-bg");
+
+  let currentSlide = 0;
+
+  if (heroSlides.length > 0) {
+    heroSlides.forEach(function (slide) {
+      const imageURL = slide.style.backgroundImage
+        .replace(/^url\(["']?/, "")
+        .replace(/["']?\)$/, "");
+
+      const image = new Image();
+
+      image.src = imageURL;
+
+      image.onerror = function () {
+        console.error("Could not load hero image:", imageURL);
+      };
+    });
+
+    if (heroSlides.length > 1) {
+      setInterval(function () {
+        heroSlides[currentSlide].classList.remove("is-active");
+
+        currentSlide = (currentSlide + 1) % heroSlides.length;
+
+        heroSlides[currentSlide].classList.add("is-active");
+      }, 5000);
+    }
+  }
+
+  /* =====================================
+       4. PROPERTY DATA
+       DEMONSTRATION LISTINGS
+    ===================================== */
+
+  const properties = [
+    {
+      id: 1,
+      name: "Luxury Modern Villa",
+      city: "Miami",
+      state: "florida",
+      type: "Villa",
+      rentalType: "shortlet",
+      price: 350,
+      period: "night",
+      bedrooms: 4,
+      bathrooms: 3,
+      guests: 8,
+      image:
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=900",
+      description: "Beautiful luxury villa with a swimming pool.",
+    },
+
+    {
+      id: 2,
+      name: "Premium City Apartment",
+      city: "New York",
+      state: "new-york",
+      type: "Apartment",
+      rentalType: "longterm",
+      price: 2800,
+      period: "month",
+      bedrooms: 2,
+      bathrooms: 2,
+      guests: 4,
+      image:
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
+      description: "Modern apartment with elegant interiors.",
+    },
+
+    {
+      id: 3,
+      name: "Contemporary Family Home",
+      city: "Los Angeles",
+      state: "california",
+      type: "House",
+      rentalType: "longterm",
+      price: 4200,
+      period: "month",
+      bedrooms: 4,
+      bathrooms: 3,
+      guests: 7,
+      image:
+        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900",
+      description: "Spacious home in a beautiful neighborhood.",
+    },
+
+    {
+      id: 4,
+      name: "Beachfront Luxury Condo",
+      city: "Miami",
+      state: "florida",
+      type: "Condo",
+      rentalType: "shortlet",
+      price: 250,
+      period: "night",
+      bedrooms: 2,
+      bathrooms: 2,
+      guests: 4,
+      image:
+        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900",
+      description: "Enjoy beautiful coastal surroundings.",
+    },
+
+    {
+      id: 5,
+      name: "Elegant Downtown Studio",
+      city: "Chicago",
+      state: "illinois",
+      type: "Studio",
+      rentalType: "longterm",
+      price: 1500,
+      period: "month",
+      bedrooms: 1,
+      bathrooms: 1,
+      guests: 2,
+      image:
+        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900",
+      description: "Stylish studio in a convenient location.",
+    },
+
+    {
+      id: 6,
+      name: "Luxury Austin Townhouse",
+      city: "Austin",
+      state: "texas",
+      type: "Townhouse",
+      rentalType: "longterm",
+      price: 2400,
+      period: "month",
+      bedrooms: 3,
+      bathrooms: 2,
+      guests: 6,
+      image:
+        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900",
+      description: "Beautiful townhouse with modern features.",
+    },
+
+    {
+      id: 7,
+      name: "Modern Seattle Apartment",
+      city: "Seattle",
+      state: "washington",
+      type: "Apartment",
+      rentalType: "shortlet",
+      price: 180,
+      period: "night",
+      bedrooms: 2,
+      bathrooms: 1,
+      guests: 4,
+      image:
+        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900",
+      description: "Comfortable apartment with modern design.",
+    },
+
+    {
+      id: 8,
+      name: "Premium Las Vegas Penthouse",
+      city: "Las Vegas",
+      state: "nevada",
+      type: "Penthouse",
+      rentalType: "shortlet",
+      price: 450,
+      period: "night",
+      bedrooms: 3,
+      bathrooms: 3,
+      guests: 6,
+      image:
+        "https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900",
+      description: "Sophisticated penthouse with premium interiors.",
+    },
+  ];
+
+  /* =====================================
+       5. GET HTML ELEMENTS
+    ===================================== */
+
+  const propertySearchForm = document.getElementById("propertySearchForm");
+
+  const rentalType = document.getElementById("rentalType");
+
+  const stateFilter = document.getElementById("stateFilter");
+
+  const cityFilter = document.getElementById("cityFilter");
+
+  const guestsFilter = document.getElementById("guests");
+
+  const minPrice = document.getElementById("min-price");
+
+  const maxPrice = document.getElementById("max-price");
+
+  const bedrooms = document.getElementById("bedrooms");
+
+  const bathrooms = document.getElementById("bathrooms");
+
+  const propertyType = document.getElementById("property-type");
+
+  const propertyListings = document.getElementById("propertyListings");
+
+  const propertyCount = document.getElementById("propertyCount");
+
+  const listingCount = document.getElementById("listingCount");
+
+  const searchStatus = document.getElementById("searchStatus");
+
+  const selectedState = document.getElementById("selectedState");
+
+  const clearFilters = document.getElementById("clearFilters");
+
+  const applyFilters = document.getElementById("applyFilters");
+
+  const allStatesButton = document.getElementById("allStatesButton");
+
+  /* =====================================
+       6. FORMAT PROPERTY PRICES
+    ===================================== */
+
+  function formatPrice(price) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: 0,
+    }).format(price);
+  }
+
+  /* =====================================
+       7. DISPLAY PROPERTY LISTINGS
+    ===================================== */
+
+  function displayProperties(propertyArray) {
+    if (!propertyListings) return;
+
+    propertyListings.innerHTML = "";
+
+    if (propertyArray.length === 0) {
+      propertyListings.innerHTML = `
+                <div class="empty-message">
+                    <h3>No properties found</h3>
+                    <p>
+                        Try changing your search or adjusting your filters.
+                    </p>
+                </div>
+            `;
+    } else {
+      propertyArray.forEach(function (property) {
+        const card = document.createElement("article");
+
+        card.className = "property-card";
+
+        card.innerHTML = `
+
+                    <img
+                        src="${property.image}"
+                        alt="${property.name}"
+                        class="property-image"
+                        loading="lazy"
+                    >
+
+                    <div class="property-details">
+
+                        <span class="property-type">
+                            ${property.type}
+                        </span>
+
+                        <h3>${property.name}</h3>
+
+                        <p class="property-location">
+                            ${property.city}, USA
+                        </p>
+
+                        <p class="property-description">
+                            ${property.description}
+                        </p>
+
+                        <div class="property-features">
+
+                            <span>
+                                ${property.bedrooms} Bedrooms
+                            </span>
+
+                            <span>
+                                ${property.bathrooms} Bathrooms
+                            </span>
+
+                            <span>
+                                ${property.guests} Guests
+                            </span>
+
+                        </div>
+
+                        <div class="property-bottom">
+
+                            <p class="property-price">
+                                <strong>
+                                    ${formatPrice(property.price)}
+                                </strong>
+                                / ${property.period}
+                            </p>
+
+                            <a
+                                href="booking.html?property=${property.id}"
+                                class="view-property-btn">
+                                View Property
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+        propertyListings.appendChild(card);
+      });
+    }
+
+    if (propertyCount) {
+      propertyCount.textContent =
+        propertyArray.length + " Properties Available";
+    }
+
+    if (listingCount) {
+      listingCount.textContent = propertyArray.length + " properties";
+    }
+  }
+
+  /* =====================================
+       8. FILTER PROPERTIES
+    ===================================== */
+
+  function filterProperties() {
+    let filteredProperties = [...properties];
+
+    // Rental duration
+    if (rentalType && rentalType.value !== "all") {
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.rentalType === rentalType.value;
+      });
+    }
+
+    // State
+    if (stateFilter && stateFilter.value !== "all") {
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.state === stateFilter.value;
+      });
+    }
+
+    // City
+    if (cityFilter && cityFilter.value.trim() !== "") {
+      const city = cityFilter.value.trim().toLowerCase();
+
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.city.toLowerCase().includes(city);
+      });
+    }
+
+    // Number of guests
+    if (guestsFilter && guestsFilter.value !== "") {
+      const guestNumber = Number(guestsFilter.value);
+
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.guests >= guestNumber;
+      });
+    }
+
+    // Minimum price
+    if (minPrice && minPrice.value !== "") {
+      const minimum = Number(minPrice.value);
+
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.price >= minimum;
+      });
+    }
+
+    // Maximum price
+    if (maxPrice && maxPrice.value !== "") {
+      const maximum = Number(maxPrice.value);
+
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.price <= maximum;
+      });
+    }
+
+    // Bedrooms
+    if (bedrooms && bedrooms.value !== "") {
+      const bedroomNumber = Number(bedrooms.value);
+
+      filteredProperties = filteredProperties.filter(function (property) {
+        if (bedroomNumber === 5) {
+          return property.bedrooms >= 5;
+        }
+
+        return property.bedrooms === bedroomNumber;
+      });
+    }
+
+    // Bathrooms
+    if (bathrooms && bathrooms.value !== "") {
+      const bathroomNumber = Number(bathrooms.value);
+
+      filteredProperties = filteredProperties.filter(function (property) {
+        if (bathroomNumber === 4) {
+          return property.bathrooms >= 4;
+        }
+
+        return property.bathrooms === bathroomNumber;
+      });
+    }
+
+    // Property type
+    if (propertyType && propertyType.value !== "") {
+      filteredProperties = filteredProperties.filter(function (property) {
+        return property.type === propertyType.value;
+      });
+    }
+
+    displayProperties(filteredProperties);
+
+    // Update selected state information
+    if (selectedState && stateFilter) {
+      if (stateFilter.value === "all") {
+        selectedState.textContent = "Showing properties across the USA";
+      } else {
+        const stateName = stateFilter.options[stateFilter.selectedIndex].text;
+
+        selectedState.textContent = "Showing properties in " + stateName;
+      }
+    }
+
+    return filteredProperties;
+  }
+
+  /* =====================================
+       9. SEARCH PROPERTIES BUTTON
+    ===================================== */
+
+  if (propertySearchForm) {
+    propertySearchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const results = filterProperties();
+
+      if (searchStatus) {
+        searchStatus.textContent =
+          results.length + " matching properties found.";
+      }
+
+      const explorer = document.getElementById("explorer");
+
+      if (explorer) {
+        explorer.scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+    });
+  }
+
+  /* =====================================
+       10. APPLY ADVANCED FILTERS
+    ===================================== */
+
+  if (applyFilters) {
+    applyFilters.addEventListener("click", function () {
+      const results = filterProperties();
+
+      if (searchStatus) {
+        searchStatus.textContent =
+          results.length + " properties match your filters.";
+      }
+
+      const explorer = document.getElementById("explorer");
+
+      if (explorer) {
+        explorer.scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+    });
+  }
+
+  /* =====================================
+       11. CLEAR ALL FILTERS
+    ===================================== */
+
+  if (clearFilters) {
+    clearFilters.addEventListener("click", function () {
+      if (rentalType) rentalType.value = "all";
+
+      if (stateFilter) stateFilter.value = "all";
+
+      if (cityFilter) cityFilter.value = "";
+
+      if (guestsFilter) guestsFilter.value = "2";
+
+      if (minPrice) minPrice.value = "";
+
+      if (maxPrice) maxPrice.value = "";
+
+      if (bedrooms) bedrooms.value = "";
+
+      if (bathrooms) bathrooms.value = "";
+
+      if (propertyType) propertyType.value = "";
+
+      if (searchStatus) searchStatus.textContent = "";
+
+      filterProperties();
+    });
+  }
+
+  /* =====================================
+       12. SHOW ALL STATES
+    ===================================== */
+
+  if (allStatesButton) {
+    allStatesButton.addEventListener("click", function () {
+      if (stateFilter) {
+        stateFilter.value = "all";
+      }
+
+      filterProperties();
+    });
+  }
+
+  /* =====================================
+       13. UPDATE RESULTS WHEN STATE CHANGES
+    ===================================== */
+
+  if (stateFilter) {
+    stateFilter.addEventListener("change", function () {
+      filterProperties();
+    });
+  }
+
+  /* =====================================
+       14. INITIAL PROPERTY DISPLAY
+    ===================================== */
+
+  displayProperties(properties);
+
+  console.log("StayNest JavaScript loaded successfully.");
 });

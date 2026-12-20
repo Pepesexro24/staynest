@@ -1,529 +1,525 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102A43">
-  <meta name="description" content="Explore apartments, houses, and short-term or long-term rentals across the United States with StayNest. Find a place that feels like home.">
-
-  <title>Explore USA | StayNest</title>
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="staynext.css">
-  <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="listproperty.css">
-  <link rel="stylesheet" href="explore.css">
-  <link rel="stylesheet" href="about.css">
-  <link rel="stylesheet" href="booking.css">
-
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102A43">
+    <meta name="description" content="Explore apartments, houses, and short-term or long-term rentals across the United States with StayNest. Find a place that feels like home.">
+    <title>Explore USA | StayNest</title>
+    <!-- STYLESHEETS -->
+    <link rel="stylesheet" href="staynext.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="listproperty.css">
+    <link rel="stylesheet" href="explore.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="booking.css">
 </head>
-
 <body>
-
-  <!-- HEADER -->
-  <header>
-    <nav class="navbar" aria-label="Main navigation">
-
-      <a href="index.html" class="logo" aria-label="StayNest homepage">
-        STAYNEST<span>.</span>
-      </a>
-
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menuToggle"
-        aria-expanded="false"
-        aria-controls="primaryNav">
-        Menu
-      </button>
-
-      <div class="nav-links" id="primaryNav">
-        <a href="index.html">Home</a>
-        <a href="explore.html" aria-current="page">Explore USA</a>
-        <a href="about.html">About</a>
-        <a href="booking.html">Request Booking</a>
-      </div>
-
-      <div class="nav-actions">
-        <a href="login.html" class="login">Log in</a>
-        <a href="listproperty.html" class="host-btn">
-          List Your Property
-        </a>
-      </div>
-
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="hero-content">
-
-        <p class="eyebrow">DISCOVER YOUR NEXT DESTINATION</p>
-        <div>  <a href="popularlocation.html" class="host-btn">
-          popular locations
-        </a></div>
-
-        <h1>
-          Find a place<br>
-          that feels like <span>home.</span>
-        </h1>
-<!-- <div>
-  <a href="popularlocation.html" class="host-btn">
-          popular locations
-        </a>
-      </div> -->
-        <p class="hero-text">
-          Discover exceptional apartments and homes for short stays
-          and long-term living across the United States.
-        </p>
-
-        <!-- PROPERTY SEARCH -->
-        <form class="search-box" id="propertySearchForm">
-
-          <div class="search-fields">
-
-            <div class="field">
-              <label for="rentalType">Rental Duration</label>
-              <select id="rentalType" name="rentalType">
-                <option value="all">All Rentals</option>
-                <option value="shortlet">Shortlet</option>
-                <option value="longterm">Long-term</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="stateFilter">Select State</label>
-              <select id="stateFilter" name="state">
-                <option value="all">All States</option>
-                <option value="alabama">Alabama</option>
-                <option value="alaska">Alaska</option>
-                <option value="arizona">Arizona</option>
-                <option value="arkansas">Arkansas</option>
-                <option value="california">California</option>
-                <option value="colorado">Colorado</option>
-                <option value="connecticut">Connecticut</option>
-                <option value="delaware">Delaware</option>
-                <option value="florida">Florida</option>
-                <option value="georgia">Georgia</option>
-                <option value="hawaii">Hawaii</option>
-                <option value="idaho">Idaho</option>
-                <option value="illinois">Illinois</option>
-                <option value="indiana">Indiana</option>
-                <option value="iowa">Iowa</option>
-                <option value="kansas">Kansas</option>
-                <option value="kentucky">Kentucky</option>
-                <option value="louisiana">Louisiana</option>
-                <option value="maine">Maine</option>
-                <option value="maryland">Maryland</option>
-                <option value="massachusetts">Massachusetts</option>
-                <option value="michigan">Michigan</option>
-                <option value="minnesota">Minnesota</option>
-                <option value="mississippi">Mississippi</option>
-                <option value="missouri">Missouri</option>
-                <option value="montana">Montana</option>
-                <option value="nebraska">Nebraska</option>
-                <option value="nevada">Nevada</option>
-                <option value="new-hampshire">New Hampshire</option>
-                <option value="new-jersey">New Jersey</option>
-                <option value="new-mexico">New Mexico</option>
-                <option value="new-york">New York</option>
-                <option value="north-carolina">North Carolina</option>
-                <option value="north-dakota">North Dakota</option>
-                <option value="ohio">Ohio</option>
-                <option value="oklahoma">Oklahoma</option>
-                <option value="oregon">Oregon</option>
-                <option value="pennsylvania">Pennsylvania</option>
-                <option value="rhode-island">Rhode Island</option>
-                <option value="south-carolina">South Carolina</option>
-                <option value="south-dakota">South Dakota</option>
-                <option value="tennessee">Tennessee</option>
-                <option value="texas">Texas</option>
-                <option value="utah">Utah</option>
-                <option value="vermont">Vermont</option>
-                <option value="virginia">Virginia</option>
-                <option value="washington">Washington</option>
-                <option value="west-virginia">West Virginia</option>
-                <option value="wisconsin">Wisconsin</option>
-                <option value="wyoming">Wyoming</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="cityFilter">City</label>
-              <input
-                type="text"
-                id="cityFilter"
-                name="city"
-                placeholder="e.g. New York, Miami"
-                autocomplete="address-level2">
-            </div>
-
-            <div class="field">
-              <label for="guests">Guests</label>
-              <select id="guests" name="guests">
-                <option value="1">1 Guest</option>
-                <option value="2" selected>2 Guests</option>
-                <option value="3">3 Guests</option>
-                <option value="4">4 Guests</option>
-                <option value="5">5+ Guests</option>
-              </select>
-            </div>
-
-          </div>
-
-          <button type="submit" class="search-btn" id="searchBtn">
-            Search Properties
-          </button>
-
-          <p id="searchStatus" class="search-status" role="status"
-             aria-live="polite"></p>
-        </form>
-
-      </div>
-    </section>
-
-    <!-- ADVANCED FILTERS -->
-    <section class="advanced-filters" id="advanced-filters">
-
-      <div class="filter-heading">
-        <span class="filter-tag">PERSONALIZE YOUR SEARCH</span>
-        <h2>Advanced Property Filters</h2>
-        <p>
-          Refine your search to find a property that matches your
-          lifestyle, preferences and budget.
-        </p>
-      </div>
-
-      <div class="filter-grid">
-
-        <div class="filter-group">
-          <label for="min-price">Minimum Price ($)</label>
-          <input type="number" id="min-price" min="0"
-                 step="1" placeholder="e.g. 500">
-        </div>
-
-        <div class="filter-group">
-          <label for="max-price">Maximum Price ($)</label>
-          <input type="number" id="max-price" min="0"
-                 step="1" placeholder="e.g. 5000">
-        </div>
-
-        <div class="filter-group">
-          <label for="bedrooms">Bedrooms</label>
-          <select id="bedrooms">
-            <option value="">Any Bedrooms</option>
-            <option value="1">1 Bedroom</option>
-            <option value="2">2 Bedrooms</option>
-            <option value="3">3 Bedrooms</option>
-            <option value="4">4 Bedrooms</option>
-            <option value="5">5+ Bedrooms</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="bathrooms">Bathrooms</label>
-          <select id="bathrooms">
-            <option value="">Any Bathrooms</option>
-            <option value="1">1 Bathroom</option>
-            <option value="2">2 Bathrooms</option>
-            <option value="3">3 Bathrooms</option>
-            <option value="4">4+ Bathrooms</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="property-type">Property Type</label>
-          <select id="property-type">
-            <option value="">All Property Types</option>
-            <option value="Apartment">Apartment</option>
-            <option value="House">House</option>
-            <option value="Condo">Condo</option>
-            <option value="Villa">Villa</option>
-            <option value="Townhouse">Townhouse</option>
-            <option value="Studio">Studio</option>
-            <option value="Penthouse">Penthouse</option>
-          </select>
-        </div>
-
-      </div>
-
-      <div class="filter-actions">
-        <button type="button" class="clear-filter" id="clearFilters">
-          Clear Filters
-        </button>
-
-        <button type="button" class="apply-filter" id="applyFilters">
-          Apply Filters
-        </button>
-      </div>
-
-    </section>
-
-    <!-- USA PROPERTY EXPLORER -->
-    <section class="explorer" id="explorer">
-
-      <div class="explorer-heading">
-        <div>
-          <p class="eyebrow">DISCOVER THE UNITED STATES</p>
-          <h2>Find Your Place in America</h2>
-          <p>Explore apartments and homes across all 50 states.</p>
-        </div>
-
-        <div class="property-count" id="propertyCount"
-             aria-live="polite">
-          Properties available
-        </div>
-      </div>
-
-      <div class="explorer-layout">
-
-        <!-- MAP -->
-        <section class="map-panel" aria-labelledby="mapTitle">
-
-          <div class="map-heading">
-            <div>
-              <h3 id="mapTitle">Explore the USA</h3>
-              <p>Select a state to discover available properties.</p>
-            </div>
-
-            <button type="button" id="allStatesButton">
-              All States
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">
+                STAYNEST<span>.</span>
+            </a>
+            <button
+                type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-expanded="false"
+                aria-controls="primaryNav">
+                Menu
             </button>
-          </div>
-
-          <div id="usaMap" role="region"
-               aria-label="Interactive map of United States properties">
-            <p>Select a state using the search menu to explore listings.</p>
-          </div>
-
-          <div class="map-legend">
-            <span class="legend-dot" aria-hidden="true"></span>
-            Available Properties
-          </div>
-
-          <p id="selectedState" aria-live="polite">
-            Showing properties across the USA
-          </p>
-
-        </section>
-
-        <!-- LISTINGS -->
-        <section class="listings-panel" id="listings"
-                 aria-labelledby="listingTitle">
-
-          <div class="listing-heading">
-            <div>
-              <h3 id="listingTitle">Available Properties</h3>
-              <p>Find a place that feels like home.</p>
+            <div class="nav-links" id="primaryNav">
+                <a href="index.html">Home</a>
+                <a href="explore.html" aria-current="page">Explore USA</a>
+                <a href="about.html">About</a>
+                <a href="booking.html">Request Booking</a>
             </div>
-
-            <span id="listingCount" aria-live="polite">
-              0 properties
-            </span>
-          </div>
-
-          <div id="propertyListings" class="property-list"
-               aria-live="polite">
-            <p class="empty-message">
-              Property listings will appear here when available.
+            <div class="nav-actions">
+                <a href="login.html" class="login">Log in</a>
+                <a href="listproperty.html" class="host-btn">
+                    List Your Property
+                </a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <!-- HERO SECTION WITH FOUR AUTOMATIC BACKGROUND IMAGES -->
+        <section class="hero" id="hero">
+            <div class="hero-slideshow">
+                <div class="hero-bg is-active"
+                    style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=2000');">
+                </div>
+                <div class="hero-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=2000');">
+                </div>
+                <div class="hero-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=2000');">
+                </div>
+                <div class="hero-bg"
+                    style="background-image: url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=2000');">
+                </div>
+            </div>
+            <div class="hero-overlay"></div>
+            <!-- HERO CONTENT -->
+            <div class="hero-content">
+                <p class="eyebrow">
+                    DISCOVER YOUR NEXT DESTINATION
+                </p>
+                <a href="popularlocation.html" class="popular-btn">
+                    Popular Locations
+                </a>
+                <h1>
+                    Find a place<br>
+                    that feels like <span>home.</span>
+                </h1>
+                <p class="hero-text">
+                    Discover exceptional apartments and homes
+                    for short stays and long-term living
+                    across the United States.
+                </p>
+                <!-- PROPERTY SEARCH -->
+                <form class="search-box" id="propertySearchForm">
+                    <div class="search-fields">
+                        <div class="field">
+                            <label for="rentalType">Rental Duration</label>
+                            <select id="rentalType" name="rentalType">
+                                <option value="all">All Rentals</option>
+                                <option value="shortlet">Shortlet</option>
+                                <option value="longterm">Long-term</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="stateFilter">Select State</label>
+                            <select id="stateFilter" name="state">
+                                <option value="all">All States</option>
+                                <option value="alabama">Alabama</option>
+                                <option value="alaska">Alaska</option>
+                                <option value="arizona">Arizona</option>
+                                <option value="arkansas">Arkansas</option>
+                                <option value="california">California</option>
+                                <option value="colorado">Colorado</option>
+                                <option value="connecticut">Connecticut</option>
+                                <option value="delaware">Delaware</option>
+                                <option value="florida">Florida</option>
+                                <option value="georgia">Georgia</option>
+                                <option value="hawaii">Hawaii</option>
+                                <option value="idaho">Idaho</option>
+                                <option value="illinois">Illinois</option>
+                                <option value="indiana">Indiana</option>
+                                <option value="iowa">Iowa</option>
+                                <option value="kansas">Kansas</option>
+                                <option value="kentucky">Kentucky</option>
+                                <option value="louisiana">Louisiana</option>
+                                <option value="maine">Maine</option>
+                                <option value="maryland">Maryland</option>
+                                <option value="massachusetts">Massachusetts</option>
+                                <option value="michigan">Michigan</option>
+                                <option value="minnesota">Minnesota</option>
+                                <option value="mississippi">Mississippi</option>
+                                <option value="missouri">Missouri</option>
+                                <option value="montana">Montana</option>
+                                <option value="nebraska">Nebraska</option>
+                                <option value="nevada">Nevada</option>
+                                <option value="new-hampshire">New Hampshire</option>
+                                <option value="new-jersey">New Jersey</option>
+                                <option value="new-mexico">New Mexico</option>
+                                <option value="new-york">New York</option>
+                                <option value="north-carolina">North Carolina</option>
+                                <option value="north-dakota">North Dakota</option>
+                                <option value="ohio">Ohio</option>
+                                <option value="oklahoma">Oklahoma</option>
+                                <option value="oregon">Oregon</option>
+                                <option value="pennsylvania">Pennsylvania</option>
+                                <option value="rhode-island">Rhode Island</option>
+                                <option value="south-carolina">South Carolina</option>
+                                <option value="south-dakota">South Dakota</option>
+                                <option value="tennessee">Tennessee</option>
+                                <option value="texas">Texas</option>
+                                <option value="utah">Utah</option>
+                                <option value="vermont">Vermont</option>
+                                <option value="virginia">Virginia</option>
+                                <option value="washington">Washington</option>
+                                <option value="west-virginia">West Virginia</option>
+                                <option value="wisconsin">Wisconsin</option>
+                                <option value="wyoming">Wyoming</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="cityFilter">City</label>
+                            <input
+                                type="text"
+                                id="cityFilter"
+                                name="city"
+                                placeholder="e.g. New York, Miami"
+                                autocomplete="address-level2">
+                        </div>
+                        <div class="field">
+                            <label for="guests">Guests</label>
+                            <select id="guests" name="guests">
+                                <option value="1">1 Guest</option>
+                                <option value="2" selected>2 Guests</option>
+                                <option value="3">3 Guests</option>
+                                <option value="4">4 Guests</option>
+                                <option value="5">5+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="search-btn" id="searchBtn">
+                        Search Properties
+                    </button>
+                    <p id="searchStatus"
+                        class="search-status"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+                </form>
+            </div>
+        </section>
+        <!-- ADVANCED FILTERS -->
+        <section class="advanced-filters" id="advanced-filters">
+            <div class="filter-heading">
+                <span class="filter-tag">PERSONALIZE YOUR SEARCH</span>
+                <h2>Advanced Property Filters</h2>
+                <p>
+                    Refine your search to find a property that matches
+                    your lifestyle, preferences and budget.
+                </p>
+            </div>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="min-price">Minimum Price ($)</label>
+                    <input type="number" id="min-price"
+                        min="0" step="1" placeholder="e.g. 500">
+                </div>
+                <div class="filter-group">
+                    <label for="max-price">Maximum Price ($)</label>
+                    <input type="number" id="max-price"
+                        min="0" step="1" placeholder="e.g. 5000">
+                </div>
+                <div class="filter-group">
+                    <label for="bedrooms">Bedrooms</label>
+                    <select id="bedrooms">
+                        <option value="">Any Bedrooms</option>
+                        <option value="1">1 Bedroom</option>
+                        <option value="2">2 Bedrooms</option>
+                        <option value="3">3 Bedrooms</option>
+                        <option value="4">4 Bedrooms</option>
+                        <option value="5">5+ Bedrooms</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="bathrooms">Bathrooms</label>
+                    <select id="bathrooms">
+                        <option value="">Any Bathrooms</option>
+                        <option value="1">1 Bathroom</option>
+                        <option value="2">2 Bathrooms</option>
+                        <option value="3">3 Bathrooms</option>
+                        <option value="4">4+ Bathrooms</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="property-type">Property Type</label>
+                    <select id="property-type">
+                        <option value="">All Property Types</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="House">House</option>
+                        <option value="Condo">Condo</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Townhouse">Townhouse</option>
+                        <option value="Studio">Studio</option>
+                        <option value="Penthouse">Penthouse</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filter-actions">
+                <button type="button" class="clear-filter" id="clearFilters">
+                    Clear Filters
+                </button>
+                <button type="button" class="apply-filter" id="applyFilters">
+                    Apply Filters
+                </button>
+            </div>
+        </section>
+        <!-- USA PROPERTY EXPLORER -->
+        <section class="explorer" id="explorer">
+            <div class="explorer-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER THE UNITED STATES</p>
+                    <h2>Find Your Place in America</h2>
+                    <p>
+                        Explore apartments and homes across all 50 states.
+                    </p>
+                </div>
+                <div class="property-count"
+                    id="propertyCount"
+                    aria-live="polite">
+                    Properties available
+                </div>
+            </div>
+            <div class="explorer-layout">
+                <!-- MAP -->
+                <section class="map-panel" aria-labelledby="mapTitle">
+                    <div class="map-heading">
+                        <div>
+                            <h3 id="mapTitle">Explore the USA</h3>
+                            <p>
+                                Select a state to discover available properties.
+                            </p>
+                        </div>
+                        <button type="button" id="allStatesButton">
+                            All States
+                        </button>
+                    </div>
+                    <div id="usaMap"
+                        role="region"
+                        aria-label="Interactive map of United States properties">
+                        <p>
+                            Select a state using the search menu
+                            to explore listings.
+                        </p>
+                    </div>
+                    <div class="map-legend">
+                        <span class="legend-dot" aria-hidden="true"></span>
+                        Available Properties
+                    </div>
+                    <p id="selectedState" aria-live="polite">
+                        Showing properties across the USA
+                    </p>
+                </section>
+                <!-- PROPERTY LISTINGS -->
+                <section class="listings-panel"
+                    id="listings"
+                    aria-labelledby="listingTitle">
+                    <div class="listing-heading">
+                        <div>
+                            <h3 id="listingTitle">Available Properties</h3>
+                            <p>
+                                Find a place that feels like home.
+                            </p>
+                        </div>
+                        <span id="listingCount" aria-live="polite">
+                            0 properties
+                        </span>
+                    </div>
+                    <div id="propertyListings"
+                        class="property-list"
+                        aria-live="polite">
+                        <p class="empty-message">
+                            Property listings will appear here when available.
+                        </p>
+                    </div>
+                </section>
+            </div>
+        </section>
+        <!-- PROPERTY HOSTS -->
+        <section class="host-section" id="host">
+            <div>
+                <p class="eyebrow">PARTNER WITH STAYNEST</p>
+                <h2>
+                    Your Property Deserves<br>
+                    the Right Audience.
+                </h2>
+                <p>
+                    Connect with prospective guests and tenants.
+                    List your property on StayNest and help people
+                    discover their next home.
+                </p>
+                <a href="listproperty.html" class="host-btn">
+                    Become a Property Partner
+                </a>
+            </div>
+        </section>
+        <!-- TESTIMONIALS -->
+        <section class="testimonials" id="testimonials">
+            <div class="testimonial-heading">
+                <p class="eyebrow">OUR COMMUNITY</p>
+                <h2>Guest Experiences</h2>
+                <p>
+                    Discover what makes finding a place feel easier.
+                </p>
+            </div>
+            <div class="testimonial-grid">
+                <article class="testimonial-card">
+                    <div class="stars" aria-label="5 out of 5 stars">
+                        ★★★★★
+                    </div>
+                    <p class="review">
+                        "The apartment was beautiful, clean and exactly
+                        as described. The entire booking experience was smooth."
+                    </p>
+                    <div class="client">
+                        <img src="https://i.pravatar.cc/100?img=47"
+                            alt=""
+                            width="48"
+                            height="48"
+                            loading="lazy">
+                        <div>
+                            <h4>Sarah James</h4>
+                            <span>Los Angeles, USA</span>
+                            <small>Shortlet Guest</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="stars" aria-label="5 out of 5 stars">
+                        ★★★★★
+                    </div>
+                    <p class="review">
+                        "I found my apartment through StayNest.
+                        The process was straightforward and communication
+                        was excellent."
+                    </p>
+                    <div class="client">
+                        <img src="https://i.pravatar.cc/100?img=12"
+                            alt=""
+                            width="48"
+                            height="48"
+                            loading="lazy">
+                        <div>
+                            <h4>Michael Johnson</h4>
+                            <span>New York, USA</span>
+                            <small>Long-term Tenant</small>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="stars" aria-label="5 out of 5 stars">
+                        ★★★★★
+                    </div>
+                    <p class="review">
+                        "A fantastic experience from searching to booking.
+                        I would definitely consider using StayNest again."
+                    </p>
+                    <div class="client">
+                        <img src="https://i.pravatar.cc/100?img=44"
+                            alt=""
+                            width="48"
+                            height="48"
+                            loading="lazy">
+                        <div>
+                            <h4>Olivia Anderson</h4>
+                            <span>Miami, USA</span>
+                            <small>Shortlet Guest</small>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <p class="testimonial-disclaimer">
+                Only publish testimonials that reflect genuine customer
+                experiences and are used with appropriate permission.
             </p>
-          </div>
-
         </section>
-
-      </div>
-    </section>
-
-    <!-- PROPERTY HOSTS -->
-    <section class="host-section" id="host">
-      <div>
-        <p class="eyebrow">PARTNER WITH STAYNEST</p>
-
-        <h2>
-          Your Property Deserves<br>
-          the Right Audience.
-        </h2>
-
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <p class="eyebrow">WE ARE HERE TO HELP</p>
+            <h2>Get in Touch With StayNest</h2>
+            <p>
+                Have questions about a property, booking or listing?
+                Our team is ready to assist you.
+            </p>
+            <div class="contact-buttons">
+                <a href="tel:+12762613501"
+                    class="contact-btn phone-btn">
+                    📞 Call Us
+                </a>
+                <a href="https://wa.me/message/OGJ5BEJ7BCJNK1"
+                    class="contact-btn whatsapp-btn"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    💬 Chat on WhatsApp
+                </a>
+                <a href="https://t.me/MichealRobert033"
+                    class="contact-btn telegram-btn"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    ✈️ Message on Telegram
+                </a>
+            </div>
+        </section>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <a href="index.html" class="logo">
+            STAYNEST<span>.</span>
+        </a>
         <p>
-          Connect with prospective guests and tenants. List your
-          property on StayNest and help people discover their next home.
+            Find your place. Feel at home. Wherever you go.
         </p>
-
-        <a href="listproperty.html" class="host-btn">
-          Become a Property Partner
-        </a>
-      </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="testimonials" id="testimonials">
-
-      <div class="testimonial-heading">
-        <p class="eyebrow">OUR COMMUNITY</p>
-        <h2>Guest Experiences</h2>
-        <p>Discover what makes finding a place feel easier.</p>
-      </div>
-
-      <div class="testimonial-grid">
-
-        <article class="testimonial-card">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review">
-            "The apartment was beautiful, clean and exactly as described.
-            The entire booking experience was smooth."
-          </p>
-          <div class="client">
-            <img src="https://i.pravatar.cc/100?img=47"
-                 alt="" width="48" height="48" loading="lazy">
-            <div>
-              <h4>Sarah James</h4>
-              <span>Los Angeles, USA</span>
-              <small>Shortlet Guest</small>
-            </div>
-          </div>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review">
-            "I found my apartment through StayNest. The process was
-            straightforward and communication was excellent."
-          </p>
-          <div class="client">
-            <img src="https://i.pravatar.cc/100?img=12"
-                 alt="" width="48" height="48" loading="lazy">
-            <div>
-              <h4>Michael Johnson</h4>
-              <span>New York, USA</span>
-              <small>Long-term Tenant</small>
-            </div>
-          </div>
-        </article>
-
-        <article class="testimonial-card">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
-          <p class="review">
-            "A fantastic experience from searching to booking.
-            I would definitely consider using StayNest again."
-          </p>
-          <div class="client">
-            <img src="https://i.pravatar.cc/100?img=44"
-                 alt="" width="48" height="48" loading="lazy">
-            <div>
-              <h4>Olivia Anderson</h4>
-              <span>Miami, USA</span>
-              <small>Shortlet Guest</small>
-            </div>
-          </div>
-        </article>
-
-      </div>
-
-      <p class="testimonial-disclaimer">
-        Only publish testimonials that reflect genuine customer
-        experiences and are used with appropriate permission.
-      </p>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section" id="contact">
-      <h2>Get in Touch</h2>
-      <p>
-        Have questions about StayNest or need assistance?
-        Contact us through your preferred channel.
-      </p>
-
-      <div class="contact-buttons">
-
-        <a href="tel:+12762613501" class="contact-btn phone-btn">
-          📞 Call Us
-        </a>
-
-        <a href="https://wa.me/message/OGJ5BEJ7BCJNK1"
-           class="contact-btn whatsapp-btn"
-           target="_blank" rel="noopener noreferrer">
-          💬 Chat on WhatsApp
-        </a>
-
-        <a href="https://t.me/MichealRobert033"
-           class="contact-btn telegram-btn"
-           target="_blank" rel="noopener noreferrer">
-          ✈️ Message on Telegram
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <a href="index.html" class="logo">
-      STAYNEST<span>.</span>
-    </a>
-
-    <p>Find your place. Feel at home. Wherever you go.</p>
-
-    <nav class="footer-links" aria-label="Footer navigation">
-      <a href="index.html">Home</a>
-      <a href="explore.html">Explore USA</a>
-      <a href="about.html">About</a>
-      <a href="booking.html">Bookings</a>
-      <a href="listproperty.html">List Your Property</a>
-    </nav>
-
-    <p class="copyright">
-      &copy; <span id="currentYear">2026</span> StayNest.
-      All rights reserved.
-    </p>
-  </footer>
-
-  <!-- Navigation and page interactions -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const menuToggle = document.getElementById("menuToggle");
-      const primaryNav = document.getElementById("primaryNav");
-      const currentYear = document.getElementById("currentYear");
-
-      if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-      }
-
-      if (menuToggle && primaryNav) {
-        menuToggle.addEventListener("click", function () {
-          const isOpen = primaryNav.classList.toggle("is-open");
-
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
-          menuToggle.textContent = isOpen ? "Close Menu" : "Menu";
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="index.html">Home</a>
+            <a href="explore.html">Explore USA</a>
+            <a href="about.html">About</a>
+            <a href="booking.html">Bookings</a>
+            <a href="listproperty.html">List Your Property</a>
+        </nav>
+        <p class="copyright">
+            &copy;
+            <span id="currentYear">2026</span>
+            StayNest. All rights reserved.
+        </p>
+    </footer>
+    <!-- NAVIGATION, COPYRIGHT AND BACKGROUND SLIDESHOW -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // COPYRIGHT YEAR
+            const currentYear = document.getElementById("currentYear");
+            if (currentYear) {
+                currentYear.textContent = new Date().getFullYear();
+            }
+            // MOBILE NAVIGATION
+            const menuToggle = document.getElementById("menuToggle");
+            const primaryNav = document.getElementById("primaryNav");
+            if (menuToggle && primaryNav) {
+                menuToggle.addEventListener("click", function () {
+                    const isOpen = primaryNav.classList.toggle("is-open");
+                    menuToggle.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+                    menuToggle.textContent = isOpen
+                        ? "Close Menu"
+                        : "Menu";
+                });
+                primaryNav.querySelectorAll("a").forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        primaryNav.classList.remove("is-open");
+                        menuToggle.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+                        menuToggle.textContent = "Menu";
+                    });
+                });
+            }
+            // FOUR-IMAGE AUTOMATIC BACKGROUND SLIDESHOW
+            const slides = document.querySelectorAll(".hero-bg");
+            let currentSlide = 0;
+            if (slides.length > 1) {
+                // Preload background images
+                slides.forEach(function (slide) {
+                    const imageUrl = slide.style.backgroundImage
+                        .replace(/^url\(["']?/, "")
+                        .replace(/["']?\)$/, "");
+                    const image = new Image();
+                    image.src = imageUrl;
+                    image.onerror = function () {
+                        console.error(
+                            "Background image could not load:",
+                            imageUrl
+                        );
+                    };
+                });
+                // Change image every five seconds
+                setInterval(function () {
+                    slides[currentSlide].classList.remove("is-active");
+                    currentSlide = (currentSlide + 1) % slides.length;
+                    slides[currentSlide].classList.add("is-active");
+                }, 5000);
+            }
         });
-
-        primaryNav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            primaryNav.classList.remove("is-open");
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.textContent = "Menu";
-          });
-        });
-      }
-    });
-  </script>
-
-  <!-- Existing property functionality -->
-  <script src="index.js" defer></script>
-  <script>
-  fetch("/api/visitor", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify({
-      page: window.location.pathname
-    })
-  });
-
+    </script>
+    <!-- EXISTING PROPERTY FUNCTIONALITY -->
+    <script src="index.js" defer></script>
 </body>
 </html>
